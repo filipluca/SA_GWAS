@@ -29,10 +29,11 @@ java -jar ~/Downloads/GenomeAnalysisTK-3.8-0-ge9d806836/GenomeAnalysisTK.jar -R 
 ## Convert chromosome names to plink-compatible.
 grep -Ev '1/1|2/2|3/3|4/4|5/5|6/6|7/7|8/8|,\*' < f2.lhm.snp.vcf | sed -e 's|0/1|1/1|g' -e 's|chr2L|1|g' -e 's|chr2R|2|g' -e 's|chr3L|3|g' -e 's|chr3R|4|g' -e 's|chrX|5|g' -e 's|chr4|6|g' -e 's|chrM|7|g'  > f2.lhm.snp.plink_compatible.vcf
 
-## chr2R = 1
-## chr2L = 2
-## chr3R = 3
-## chr3L = 4
+## Before 17/12/26, the following lines read 'chr2R = 1, chr2L = 2, chr3R = 3, chr3L = 4'. This was a typo and has now been corrected to match the sed command above
+## chr2R = 2 
+## chr2L = 1 
+## chr3R = 4 
+## chr3L = 3 
 ## chrX = 5
 ## chr4 = 6
 ## chrM = 7
